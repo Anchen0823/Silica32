@@ -12,7 +12,9 @@ python -B -X utf8 gpucheck5.py
 python -B -X utf8 bridge5.py
 python -B -X utf8 sprite5.py
 python -B -X utf8 raster5.py
+python -B -X utf8 drawing_check5.py
 python -B -X utf8 sim4.py --random 512 --retire 128
+python -B -X utf8 validate5.py
 ```
 
 | 入口 | 检查内容 |
@@ -21,7 +23,19 @@ python -B -X utf8 sim4.py --random 512 --retire 128
 | [bridge5.py](src/bridge5.py) | 检查 24 位命令总线、有效信号和时钟接线，估算锁存前后的稳定时间。 |
 | [sprite5.py](src/sprite5.py) | 检查 4 × 4 精灵的行移动逻辑。 |
 | [raster5.py](src/raster5.py) | 对照背景、精灵叠加和碰撞信号，每组核对 384 个像素。加 `--wires` 可额外遍历线路。 |
+| [drawing_check5.py](src/drawing_check5.py) | 验证图形指令和按键组合对精灵、背景和碰撞的影响。 |
 | [sim4.py](src/sim4.py) | 对照顺序解释器，检查 V5 使用的 CPU 门表、乱序执行和提交状态。 |
+| [validate5.py](src/validate5.py) | 用 CPU 门表和图形参考模型重新计算 40 个已发布的采样结果，核对回放页面与数据一致。 |
+
+### 核验下载的存档和回放
+
+解压正式存档，先不要进入游戏。从 `src` 运行下面的命令。将最后一项换成包含 `level.dat` 的文件夹。此命令只读区块，与发布时的[初始状态](src/qa/initial5.json)比较。操作过的世界可能产生差异。
+
+```powershell
+python -B -X utf8 verify_save5.py --snapshot qa/initial5.json "path/to/Silica32-V5"
+```
+
+从仓库自带的 JSON 样本生成离线回放，用 `python -B -X utf8 records5.py`。运行 `node qa/view5-test.cjs` 可验证回放的按钮、逐像素显示方向和信号读数。只验证已有回放与样本时，直接运行 `validate5.py` 即可。实机重跑会更新 `qa` 下同名记录，建议使用独立的工作副本。
 
 要检查编程助手，另装 Node.js 22 或更高版本，从 `src` 运行 `python -B -X utf8 helper5_test.py`。测试直接读取 `交付/硅光32V5编程助手.html` 内嵌的脚本和机器码，不需要安装 npm 软件包。`--sync` 会重新写入网页里的门表，只有调整 CPU 电路后才需要。
 
@@ -34,7 +48,7 @@ python -B -X utf8 sim4.py --random 512 --retire 128
 - `JAVA_HOME` 指向 JDK 根目录。如果系统搜索路径已有相应的 `java` 和 `javac`，可省略。
 - `MC_HOME` 指向含 `versions` 和 `libraries` 的启动器游戏目录。该模式按版本 JSON 选取本机依赖，核对游戏 JAR 和库的大小及摘要。还需在 `libraries/org/ow2/asm` 下备齐 9.10.1 版的 `asm`、`asm-tree`、`asm-analysis`、`asm-commons`、`asm-util`，按 Maven 的 `模块名/9.10.1/模块名-9.10.1.jar` 存放。
 - 也可以把 `MC_CLASSPATH` 设置为**完整类路径**，覆盖 `MC_HOME`。逐项列出本地 26.4.1 游戏 JAR、上述 ASM 库和适用于本系统的版本依赖，去掉重复或较旧的 ASM。Windows 用分号分隔，Linux 和 macOS 用冒号。请给出具体 JAR 文件，避免通配符。显式模式由提供者核对版本和来源。
-- `RV4_HEAP` 控制 Java 最大堆，默认 `6G`。生成器还需要额外的 Python 内存和磁盘空间。整机测试请使用 64 位环境。
+- `RV4_HEAP` 控制 Java 最大堆，默认 `6G`。本次构建进程使用 `7G`。生成器还需要额外的 Python 内存和磁盘空间。整机测试请使用 64 位环境。
 
 Windows PowerShell 示例，假设已配置 JDK，且游戏安装在启动器默认位置。
 
@@ -54,6 +68,7 @@ python -B -X utf8 runtime/mc.py build
 打开两个终端，都进入 `src`。在终端一配置好环境变量后启动本地构建进程。
 
 ```powershell
+$env:RV4_HEAP = '7G'
 python -B -X utf8 runtime/mc.py start SilicaV5
 ```
 
@@ -63,14 +78,16 @@ python -B -X utf8 runtime/mc.py start SilicaV5
 python -B -X utf8 fabric4.py build
 python -B -X utf8 fabric5.py install
 python -B -X utf8 accept5.py cold buttons vanilla
-python -B -X utf8 accept5.py demo pair
+python -B -X utf8 accept5.py pair demo
+python -B -X utf8 commands5.py
 python -B -X utf8 accept5.py checkout
 python -B -X utf8 runtime/mc.py stop
 ```
 
 1. `fabric4.py build` 搭建 V5 的 CPU、程序阵列、键盘和原始数码屏。`fabric5.py install` 搭建图形控制器、绘图命令接口、操作台和点阵屏。直接执行 `world5.py` 只会生成布局和引脚信息。
 2. `cold` 读取初始状态，`buttons` 操作按键，`vanilla` 使用完整游戏刻检查右移。`demo` 和 `pair` 驱动 CPU 并核对命令、背景、屏幕和提交状态。批量测试中的 `@fast` 只执行原版计划方块刻。完整的 `@wait` 和加速模式各自的适用范围见[测试工具说明](src/runtime/README.md)。
-3. `checkout` 恢复预装程序、显示内容和出生点，保存后应输出 `V5 PASSED`。等待 `stop` 完成并确认终端一正常退出，再读取或复制 `src/runtime/server/SilicaV5`。
-4. 停服后可以用 `python -B -X utf8 footprint.py runtime/server/SilicaV5` 统计方块数量、范围和强加载覆盖情况。若 `unforced_redstone_chunks` 非空，请先检查缺失的加载票。
+3. `commands5.py` 直接驱动图形接口，检查 8 种操作码、9 个结果。临时信号源仅用于测试这块电路。CPU 指令提交由上一步的 `pair` 和 `demo` 单独验证。
+4. `checkout` 恢复预装程序、显示内容和出生点，保存后应输出 `V5 PASSED`。等待 `stop` 完成并确认终端一正常退出，再读取或复制 `src/runtime/server/SilicaV5`。
+5. 停服后运行 `python -B -X utf8 verify_save5.py runtime/server/SilicaV5`，与本次的关服前读数比对。运行 `python -B -X utf8 footprint.py runtime/server/SilicaV5` 统计方块数量、范围和强加载覆盖情况。若 `unforced_redstone_chunks` 非空，请先检查缺失的加载票。
 
 生成和逐拍测试可能需要较长时间。若调用超时，已经送入服务端的命令可能仍在执行。先检查 `runtime/server/console.log`、`runtime/server/response` 和 `qa` 下的日志，避免重复发送同一批命令。仅使用本地生成的 `qa/pins.pkl` 和 `qa/graphics.pkl`，不要加载来自其他人的 pickle 文件。更换电路版本时应在新目录中重新生成。
