@@ -1,0 +1,72 @@
+{
+  "keys": [
+    "turn",
+    "left",
+    "left",
+    "down",
+    "down",
+    "down",
+    "down",
+    "down",
+    "down",
+    "down",
+    "down",
+    "down",
+    "down",
+    "down",
+    "down",
+    "down",
+    "down",
+    "down",
+    "down",
+    "turn",
+    "right",
+    "right",
+    "down",
+    "down",
+    "down",
+    "down",
+    "down",
+    "down",
+    "down",
+    "down",
+    "down",
+    "down",
+    "down",
+    "down",
+    "down",
+    "down",
+    "down"
+  ],
+  "state": {
+    "rows": [
+      21,
+      8,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "x": 2,
+    "y": 6,
+    "p": 7,
+    "score": 1,
+    "kind": 0,
+    "phase": "settle"
+  },
+  "stats": {
+    "live_steps": 2187,
+    "phases": {
+      "play": 1791,
+      "settle": 199,
+      "over": 197
+    },
+    "resets": 50,
+    "scan_vectors": 512,
+    "scan_steps": 1536,
+    "score_wraps": 510,
+    "consecutive_clears": 494
+  }
+}

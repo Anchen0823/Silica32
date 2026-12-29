@@ -17,4 +17,16 @@ src/preview/classes/
 *.tmp
 .DS_Store
 Thumbs.db
+v51/runtime/server/
+v51/runtime/classes/
+v51/qa/*
+!v51/qa/*.json
+!v51/qa/*.cjs
+!v51/qa/cpu51audit.txt
+!v51/qa/cpu51sixth.txt
+!v51/qa/gputime51.txt
+!v51/qa/wave51.txt
+v51/交付/*
+!v51/交付/*.html
+!v51/交付/*.s
 

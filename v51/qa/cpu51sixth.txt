@@ -1,0 +1,28 @@
+GPU pins, from SL root, earliest 322 latest 888 gt
+GPU stable around MA reference in [-2136, 658) gt at R=1138
+FF 1028 dynamic nets 20191 {'NAND': 11426, 'control taps': 1548, 'data taps': 4816, 'CLA taps': 248}
+Estimated connectors (name, length) -> count {('controller to data', 26): 154, ('compare return', 310): 1}
+C FF 412 MA / SL offsets [(58, 290), (56, 288)]
+A FF 616 MA / SL offsets [(20, 228), (22, 228)]
+MA -> SL local minimum 24, global 290, hold 6
+SL -> MA setup 2924, global non-overlap 290
+Phase 336, width 22, guard 20 gt
+Local phase >= 44, global phase >= 310
+Period >= 3280 at phase 336 for SL -> MA setup
+Shortest guarded period local 2988, global 3254
+Margins before guard 312 46 100
+worst           2924 gt   C29.u4.adr4 -> C12.@u5.v
+  C29.u4.adr4(180) > C30.u4.adr4(202) > C30.g2976(342) > C30.g2980(378) > C30.g2981(390) > C30.g2983(414) > C30.u4.memwriter(434) > C31.u4.memwriter(484) > C31.g3113(572) > C31.g3130(682) > C31.u5.bypass3(748) > C31.g3133(814) > C31.u5.lswait(878) > C27.u5.lswait(946) > C27.g3448(996) > C27.g3451(1008) > C27.u5.ready(1028) > C27.g3460(1062) > C27.u5.req0(1138) > C27.g3548(1244) > C27.g3549(1284) > C27.u6.issue0(1366) > C20.u6.issue0(1440) > C20.g3621(1476) > C20.0a9(1596) > A31.0a9(1780) > A31.0ra9(1814) > A31.0a(1976) > A31.gen(1984) > A31.0u(1992) > A31.prop(2002) > IN.different(2162) > C11.different(2190) > C11.g4536(2334) > C11.g4537(2350) > C11.g4539(2386) > C11.g4540(2400) > C11.g4541(2412) > C11.taken(2442) > C11.g4552(2452) > C11.g4554(2474) > C11.flush(2572) > C11.g4618(2590) > C11.u4.miss(2640) > C12.u4.miss(2664) > C12.g1977(2752) > C12.g1978(2784) > C12.u5.alive(2796) > C12.g2085(2934) > C12.g2086(2942) > C12.g2087(2954) > C12.g2088(3084) > C12.@u5.v(3090)
+control D       2924 gt   C29.u4.adr4 -> C12.@u5.v
+PC              2826 gt   C29.u4.adr4 -> C00.@pc2
+predictor       2606 gt   C29.u4.adr4 -> C01.@hi0
+fetch           1456 gt   C00.pc0 -> C12.@u7.v
+compare         2924 gt   C29.u4.adr4 -> C12.@u5.v
+flush           2924 gt   C29.u4.adr4 -> C12.@u5.v
+issue           2924 gt   C29.u4.adr4 -> C12.@u5.v
+ROB data        2738 gt   C29.u4.adr4 -> A29.@q7
+ALU 0           2392 gt   C29.u4.adr4 -> A31.@q0
+ALU 1           2738 gt   C29.u4.adr4 -> A29.@q7
+registers        822 gt   C12.u1.done -> A31.@x1
+memory           592 gt   C12.u1.done -> A23.@m2
+Hold path C15.u4.d0 > C15.g1030 > C15.g1031 > C15.@u4.d0

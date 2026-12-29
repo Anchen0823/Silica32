@@ -1,0 +1,18 @@
+{
+  "world": "SilicaV51Arcade",
+  "size_xyz": [
+    2494,
+    365,
+    3368
+  ],
+  "bounds_xz_area": 8399792,
+  "bounds_volume": 3065924080,
+  "occupied_xz_columns": 791752,
+  "placed_blocks": 11579038,
+  "occupied_chunks": 11648,
+  "redstone_chunks": 11614,
+  "forced_chunks": 11650,
+  "unforced_redstone_chunks": [],
+  "wire": 5090320,
+  "repeaters": 604140
+}

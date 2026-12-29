@@ -2,11 +2,21 @@
 
 在 Minecraft Java 版 **26.4.1** 里，用红石门电路运行精简的 32 位 RISC-V 机器码。运行存档只需要原版游戏。CPU、可写程序阵列、RAM、硬盘、输入和输出都是世界中的实体电路。
 
-[下载 V5 存档](https://github.com/Anchen0823/Silica32/releases/download/v5.0/Silica32-V5-Java26.4.1.zip) · [编程助手、实机回放与截图](https://github.com/Anchen0823/Silica32/releases/download/v5.0/Silica32-V5-Tools.zip) · [图形台操作与指令](docs/v5.md) · [从源码验证和搭建](BUILD.md)
+[星港落晶存档](https://github.com/Anchen0823/Silica32/releases/download/v5.1/Silica32-V51-Arcade-Java26.4.1.zip) · [紧凑主机存档](https://github.com/Anchen0823/Silica32/releases/download/v5.1/Silica32-V51-Java26.4.1.zip) · [练习版、编程助手、固件和截图](https://github.com/Anchen0823/Silica32/releases/download/v5.1/Silica32-V51-Tools.zip) · [操作说明](docs/v51.md) · [V5.1 源码与验收](v51)
 
-![硅光 32 V5 图形控制台](docs/实机截图/01-图形控制台全景.png)
+![游戏版实机，三晶块出现在上方，左侧 PAIR 灯亮](docs/v51/screen.png)
 
-## 从存档开始
+## V5.1 先玩一局
+
+打开「星港落晶」，保持 CPU 停机，低头右键木按钮。面向屏幕从左到右依次为左移、右移、顺时针、下落、重新开始。等脚边忙灯亮过再灭，或每按一次后执行 `/tick sprint 3200t` 并等命令结束。SCAN 亮时按任一动作键，每次消除最低的一条满行，没有满行时生成下一块。想用键盘快速体验，可解压工具包，用浏览器打开「星港落晶.html」。
+
+游戏版增加一块 6 × 8 红石棋盘，独立电路负责碰撞、消行和计分。CPU 的 [8 条重力指令](v51/交付/重力.s)经地址 36 触发下落。紧凑版保留原有算术绘图示例，实际水平占用比 V5 减少 7.7%。两版 CPU 周期都为 3,360 游戏刻，原速每拍 168 秒。游戏版和紧凑版分别有 11,650 和 10,176 个强加载区块。
+
+## V5 及更早版本
+
+[原版 V5 存档](https://github.com/Anchen0823/Silica32/releases/download/v5.0/Silica32-V5-Java26.4.1.zip) · [V5 工具](https://github.com/Anchen0823/Silica32/releases/download/v5.0/Silica32-V5-Tools.zip) · [图形台操作与指令](docs/v5.md) · [V5 源码搭建](BUILD.md)
+
+### 从存档开始
 
 1. 在 Releases 里选一个版本，下载名称含 `Java26.4.1` 的 ZIP。
 2. 把里面带有 `level.dat` 的文件夹整个解压到游戏目录下的 `saves`。已存在同名世界时请先备份。
@@ -14,7 +24,7 @@
 
 **读档较慢时**　普通进度统计测试在本机约 14 分钟时到达 21%，随后中断。使用[可选的单人读档加速工具](tools/progress/README.md)后，从开始加载区块到玩家进入约 20 秒。它只降低启动时统计进度的频率。测试最大堆 8 GB，实际用时因设备而异。
 
-## 试一次图形输出
+### 在 V5 试一次图形输出
 
 **用控制台**　V5 开局 CPU 停机。走下金块前的台阶，找到「左移」并按一次木按钮。精灵会从 (6,10) 移到 (5,10)。等左端 BUSY 灯亮过再熄灭，才能按下一键。默认 20 TPS 下这一步约需 3 分 24 秒。也可以在按键后输入 `/tick sprint 4600t`，让整个世界尽快跑完这段时间。
 
@@ -31,6 +41,7 @@
 | V3 | 五级流水线 |
 | V4 | 八项 ROB、寄存器重命名、乱序双发射、顺序提交和动态分支预测 |
 | V5 | 独立图形控制器、16 × 24 单色显存、4 × 4 精灵、重叠检测和 8 个实体按键 |
+| V5.1 | 缩短 CPU 与显示延迟，重排控制器与显存，另有附加专用红石棋盘的游戏版 |
 
 [V1 至 V4 历史存档](https://github.com/Anchen0823/Silica32/releases/tag/v4.0) · [旧版工具和手册](https://github.com/Anchen0823/Silica32/releases/download/v4.0/Silica32-V1-V4-Tools.zip) · [V4 运行指南](docs/v4.md)
 
@@ -38,7 +49,7 @@
 
 V4 和 V5 支持 ADD、AND、OR、XOR、ADDI、ANDI、ORI、XORI、LW、SW、BEQ、BNE。程序有 16 个 32 位指令槽，x0 恒为零，x1 至 x3 可写。使用 x0 加固定偏移访问对齐的字。仅兼容所列的 RV32I 子集。
 
-RAM 和硬盘各 16 字节。地址 32 读输入，36 写十六进制数码屏。V5 增加地址 40 的 24 位绘图命令口和独立的 48 字节背景显存。重叠检测驱动 HIT 指示灯，CPU 不能直接读回。CPU 每拍为 3,720 游戏刻，按 20 TPS 计算为 186 秒。
+RAM 和硬盘各 16 字节。地址 32 读输入，36 写十六进制数码屏。V5 增加地址 40 的 24 位绘图命令口和独立的 48 字节背景显存。重叠检测驱动 HIT 指示灯，CPU 不能直接读回。V5 每拍为 3,720 游戏刻，按 20 TPS 计算为 186 秒。V5.1 的指令范围保持不变。
 
 ## 如何验证
 

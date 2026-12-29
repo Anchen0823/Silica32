@@ -1,0 +1,21 @@
+stretch 1336 rearm 2672 next CPU lead 688
+physical button to event 326 346 request to event 36
+BUSY rise, fall after event 274 2808 overlap 142 worst button to off 3154
+MA and SL openings 930 1254 1142 1470 latches 410
+BUSY overlap                   142 gt   desk
+key setup                      458 gt   ctrl.qy3@20
+key hold                       360 gt   ctrl.pic15@20
+bus setup                      516 gt   ctrl.qy3@20
+bus hold                      2310 gt   ctrl.qx2@20
+SL hold                        208 gt   VRAM.q0@60
+SL setup next                 2422 gt   VRAM.q1@100
+BUSY after LED                 618 gt   ctrl 1,23
+BUSY after HIT                 200 gt   ctrl row 23
+next pulse inhibition          688 gt   CPU
+key recovery                   136 gt   buttons, excludes return distance
+local phase                    190 gt   MA close to SL open
+next setup to SL close        2798 gt   global
+structural upper bound to LED from button 2536 from CPU MA 2296
+structural upper bound to HIT from button 2954 from CPU MA 2714
+CPU MA to BUSY off 2914 start of continuous run to console output 60
+BUSY off before end of CPU sample 24 gt (negative is allowed while status indicator falls)

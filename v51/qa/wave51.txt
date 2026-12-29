@@ -1,0 +1,21 @@
+START prewave51 15:35:43
+xy 6 10 p 0x27 en 1 hit 0 busy 0 bus 0x0 diff 0 []
+wave51 busy [[4, 0], [620, 1], [3156, 0]]
+wave51 hit [[4, 0]]
+wave51 ma [[4, 0], [1248, 1], [1268, 0]]
+wave51 sl [[4, 0], [1464, 1], [1484, 0]]
+wave51 p5_10 [[4, 0], [2200, 1]]
+wave51 p8_10 [[4, 1], [2044, 0]]
+wave51 p6_11 [[4, 0], [2184, 1]]
+wave51 p7_11 [[4, 1], [2060, 0]]
+START left51 15:35:48
+xy 5 10 p 0x27 en 1 hit 0 busy 0 bus 0x0 diff 0 []
+START seed51 15:35:48
+xy 6 10 p 0x27 en 1 hit 0 busy 0 bus 0x0 diff 0 []
+far51 near [[64, 0], [1628, 1]]
+far51 far [[64, 0], [1756, 1]]
+far51 busy [[64, 0], [348, 1], [2884, 0]]
+START farcheck51 15:35:59
+xy 6 10 p 0x27 en 1 hit 0 busy 0 bus 0xffffb9 diff 0 []
+START recovery51 15:35:59
+xy 6 10 p 0x27 en 1 hit 0 busy 0 bus 0x0 diff 0 []

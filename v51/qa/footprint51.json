@@ -1,0 +1,18 @@
+{
+  "world": "SilicaV51",
+  "size_xyz": [
+    2494,
+    365,
+    2908
+  ],
+  "bounds_xz_area": 7252552,
+  "bounds_volume": 2647181480,
+  "occupied_xz_columns": 715463,
+  "placed_blocks": 10807366,
+  "occupied_chunks": 10174,
+  "redstone_chunks": 10144,
+  "forced_chunks": 10176,
+  "unforced_redstone_chunks": [],
+  "wire": 4751058,
+  "repeaters": 564628
+}

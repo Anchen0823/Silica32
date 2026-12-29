@@ -1,0 +1,4 @@
+Changed NAND stations 1319
+V5 local control planes {'blocks': 3796396, 'columns': 243107, 'chunks': 3125, 'wire': 1697512, 'repeaters': 189817, 'min_segment_power': {'horizontal': 3, 'nand': 4}}
+V5.1 local control planes {'blocks': 3579156, 'columns': 239578, 'chunks': 3082, 'wire': 1597169, 'repeaters': 181540, 'min_segment_power': {'horizontal': 3, 'nand': 4}}
+CPU phase 336 {'period': 3360, 'width': 22, 'button_to_edge': 60, 'clear': 54, 'protect': 56}
