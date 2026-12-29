@@ -9,7 +9,7 @@ CYAN='cyan_concrete'
 PURPLE='purple_concrete'
 MA=1240
 PHASE=296
-N=106
+N=109
 
 def stretch(f,x,z):
     y=-4
@@ -21,10 +21,10 @@ def stretch(f,x,z):
     w(1,1,rep('s'));w(1,2)
     for i in (-1,0,1):w(i,3)
     w(-1,2);w(-1,1,rep('n'))
-    w(1,-1,rep('n'));w(1,-2)
+    w(4,-1,rep('n'));w(4,-2)
     for b in (-3,-7):
-        for a in range(1,N+1):
-            w(a,b,dust if a==N or (a==1 and b==-3) else rep('e' if b==-3 else 'w',4))
+        for a in range(4 if b==-3 else 1,N+1):
+            w(a,b,dust if a==N or (a==4 and b==-3) else rep('e' if b==-3 else 'w',4))
     for b in (-4,-5,-6):w(N,b)
     for b in range(-7,0):w(0,b,rep('s') if b==-1 else dust)
     for a in range(2,25):w(a,0,rep('e') if a in (3,13,23) else dust)
@@ -71,9 +71,13 @@ def pulse(f,rx,face):
             continue
         # Crossing harness. At the crossings the three sets are at -28,-20,-12.
         a=220+6*j;b=184+4*j
-        line(f,[(face+30,-28,b),(a,-28,b),(a,-28,b-4),(a,-20,b-12),(a,-20,z+18),(a,-12,z+10),
+        line(f,[(face+30,-28,b),(a,-28,b),(a,-28,b-1),(a,-20,b-9),(a,-20,z+18),(a,-12,z+10),
                 (a,-12,z+6),(-78,-12,z+6),(-86,-4,z+6),(-90,-4,z+6),(-90,-4,z),(-75,-4,z)],
-                CYAN if j%2 else PURPLE,12,[1])
+                CYAN if j%2 else PURPLE,12,[1,face+30-a-1])
+    for j,(n,z) in enumerate(KEYPORT.items()):
+        start=(-100,-4,-96) if n=='cpu' else (face+30,-28,184+4*j)
+        route=trace_wire(f.b,start,lambda x:True)
+        assert [q for q,v in KEYPORT.items() if (-74,-4,v) in route]==[n],n
     # OR on a perpendicular bus. Each tap has a dedicated isolator.
     for j,z in enumerate(KEYPORT.values()):
         if j:

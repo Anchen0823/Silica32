@@ -33,6 +33,7 @@ def graphics():
         line(f,[a,q],'lime_concrete' if n in sh['outputs'] else 'blue_concrete',12,[1,q[0]-a[0]-1])
     sub=Fab()
     raw=raster5.build(sub)
+    raw['roots']=list(raw['roots'])
     raw['ff']={n:list(pair) for n,pair in raw['ff'].items()}
     h['tiles']=shift(raw,(RX,0,0))
     for (i,j,k),v in sub.b.items():

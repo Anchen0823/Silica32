@@ -154,7 +154,9 @@ def build(f, *, inspect=None):
     hits={}
     for row in range(24):
         g=plane(back,row)
-        lamps.update(_layer(back,g,row))
+        for key,(x,y,z) in _layer(back,g,row).items():
+            lamps[key]=(ORIGIN+x,y,z)
+            assert ORIGIN+x==FACE
         hits[row]=(ORIGIN+RIGHT,g.y,OUTPUT)
         planes.append(g)
         for k in range(16):
